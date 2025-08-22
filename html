@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Volunteer Registration</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f4f4f4;
+      padding: 20px;
+    }
+    form {
+      background: #fff;
+      max-width: 700px;
+      margin: auto;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px #ccc;
+    }
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    label {
+      font-weight: bold;
+      margin-top: 10px;
+      display: block;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+    .group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .group label {
+      flex: 1 1 45%;
+      margin-top: 10px;
+    }
+    button {
+      margin-top: 20px;
+      padding: 12px;
+      background: #007bff;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      width: 100%;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #0056b3;
+    }
+    img {
+      width: 100%;
+      border-radius: 10px;
+      margin-bottom: 20px;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+
+  <form id="volForm">
+    <!-- New volunteering-related image -->
+    <img src="https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=1200&q=80" alt="Volunteers planting trees" />
+    
+    <h2>Volunteer Registration</h2>
+
+    <label for="fullName">Full Name</label>
+    <input id="fullName" name="fullName" required />
+
+    <label for="email">Email</label>
+    <input id="email" name="email" type="email" required />
+
+    <label for="phone">Phone</label>
+    <input id="phone" name="phone" type="tel" required />
+
+    <label for="dob">DOB</label>
+    <input id="dob" name="dob" type="date" />
+
+    <label for="gender">Gender</label>
+    <select id="gender" name="gender">
+      <option>Male</option>
+      <option>Female</option>
+      <option>Other</option>
+    </select>
+
+    <label for="profilePhoto">Profile Photo</label>
+    <input id="profilePhoto" name="profilePhoto" type="file" accept="image/*" />
+
+    <label for="primarySkill">Primary Skill</label>
+    <input id="primarySkill" name="primarySkill" />
+
+    <label for="secondarySkill">Secondary Skill</label>
+    <input id="secondarySkill" name="secondarySkill" />
+
+    <label for="otherSkills">Other Skills</label>
+    <input id="otherSkills" name="otherSkills" />
+
+    <label for="certifications">Certifications</label>
+    <input id="certifications" name="certifications" type="file" accept=".pdf,.jpg,.png" />
+
+    <label for="education">Education</label>
+    <input id="education" name="education" />
+
+    <label for="profession">Profession</label>
+    <input id="profession" name="profession" />
+
+    <label for="languages">Languages</label>
+    <input id="languages" name="languages" placeholder="e.g., Hindi, Telugu, English" />
+
+    <label for="experience">Experience (yrs)</label>
+    <input id="experience" name="experience" type="number" />
+
+    <label for="pastVolunteering">Past Volunteering</label>
+    <textarea id="pastVolunteering" name="pastVolunteering" rows="2"></textarea>
+
+    <label for="linkedin">LinkedIn</label>
+    <input id="linkedin" name="linkedin" type="url" />
+
+    <label for="portfolio">Website/Portfolio</label>
+    <input id="portfolio" name="portfolio" type="url" />
+
+    <label for="location">Location</label>
+    <input id="location" name="location" required />
+
+    <label for="city">City</label>
+    <input id="city" name="city" />
+
+    <label for="state">State</label>
+    <input id="state" name="state" />
+
+    <label for="country">Country</label>
+    <input id="country" name="country" />
+
+    <label for="availability">Availability (Days/Hours)</label>
+    <input id="availability" name="availability" />
+
+    <label for="travelDistance">Travel Distance (km)</label>
+    <input id="travelDistance" name="travelDistance" type="number" />
+
+    <div class="group">
+      <label><input type="checkbox" name="safetyTraining" /> Safety Training</label>
+      <label><input type="checkbox" name="willingToRelocate" /> Willing to Relocate</label>
+      <label><input type="checkbox" name="longTerm" /> Long-Term Projects</label>
+      <label><input type="checkbox" name="eventBased" /> Event-Based Work</label>
+      <label><input type="checkbox" name="emergencyResponse" /> Emergency Response</label>
+      <label><input type="checkbox" name="newsletter" /> Newsletter Subscription</label>
+      <label><input type="checkbox" name="terms" required /> Accept Terms & Privacy</label>
+    </div>
+
+    <button type="submit">Submit</button>
+  </form>
+
+  <script>
+    document.getElementById('volForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const form = e.target;
+      if (form.checkValidity()) {
+        alert('Thank you for registering!');
+        form.reset();
+      } else {
+        alert('Please complete all required fields.');
+      }
+    });
+  </script>
+
+</body>
+</html>
+ 
